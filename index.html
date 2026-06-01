@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>施工中</title>
+  <meta name="description" content="网站施工中，期待尽快与大家见面！" />
+
+  <style>
+    :root {
+      --text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.90),
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        0 0 2px rgba(0, 0, 0, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      font-family:
+        "Noto Sans SC",
+        "Microsoft YaHei",
+        "PingFang SC",
+        "Hiragino Sans GB",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #ffffff;
+      background: #111;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+
+      /*
+        将你的美术图像命名为 background.png，
+        并和 index.html 放在同一层目录即可。
+      */
+      background-image: url("./background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /*
+      轻微压暗背景，让白字在复杂图像上仍然清晰。
+      如果你希望完整保留原图亮度，可以把 opacity 调低或删除这一段。
+    */
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at center, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.1)),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.06));
+      pointer-events: none;
+    }
+
+    .message {
+      width: min(90vw, 960px);
+      padding: clamp(24px, 6vw, 72px);
+      text-align: center;
+      transform: translateY(-4svh);
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-shadow: var(--text-shadow);
+    }
+
+    .subtitle {
+      margin: clamp(18px, 3vw, 32px) 0 0;
+      font-size: clamp(1.25rem, 3.2vw, 2.75rem);
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-shadow: var(--text-shadow);
+    }
+
+    @media (max-width: 640px) {
+      .message {
+        transform: translateY(-2svh);
+      }
+
+      .title {
+        letter-spacing: 0.04em;
+      }
+
+      .subtitle {
+        letter-spacing: 0.02em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page" aria-label="网站施工中">
+    <section class="message">
+      <h1 class="title">施工中</h1>
+      <p class="subtitle">期待尽快与大家见面！</p>
+    </section>
+  </main>
+</body>
+</html>
